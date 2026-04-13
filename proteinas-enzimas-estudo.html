@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Proteínas & Enzimas — Guia de Estudo</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --card: #ffffff;
+    --dark: #1a1a2e;
+    --text: #444;
+    --muted: #888;
+    --green: #2D6A4F;
+    --red: #9B2226;
+    --blue: #0077B6;
+    --orange: #E76F51;
+    --purple: #7B2CBF;
+    --brown: #D4A373;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, h4 { font-family: 'Lora', Georgia, serif; }
+
+  .header {
+    text-align: center;
+    padding: 28px 20px 22px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 18px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(45,106,79,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(123,44,191,0.2) 0%, transparent 50%);
+  }
+  .header > * { position: relative; }
+  .header-emoji { font-size: 36px; margin-bottom: 4px; }
+  .header h1 { color: white; font-size: 24px; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .header p { color: rgba(255,255,255,0.55); font-size: 12px; }
+
+  .tabs {
+    display: flex;
+    gap: 5px;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 5px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #888;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { color: white; }
+
+  .section {
+    margin-bottom: 10px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    background: var(--card);
+  }
+  .section-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 16px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.2s;
+    text-align: left;
+    background: var(--card);
+  }
+  .section-header .emoji { font-size: 20px; flex-shrink: 0; }
+  .section-header .label { flex: 1; }
+  .section-header .arrow { font-size: 14px; opacity: 0.5; flex-shrink: 0; }
+
+  .section-body { padding: 4px 16px 16px; }
+  .content-card {
+    padding: 13px 14px;
+    margin-top: 10px;
+    border-radius: 0 10px 10px 0;
+    border-left: 3px solid transparent;
+  }
+  .content-card h4 {
+    margin-bottom: 5px;
+    font-size: 13.5px;
+  }
+  .content-card p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .mind-map-container {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .mind-map-container h2 { text-align: center; font-size: 19px; color: var(--dark); margin-bottom: 6px; }
+  .mind-map-container .hint { text-align: center; color: var(--muted); font-size: 11.5px; margin-bottom: 12px; }
+
+  .mm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .mm-center {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 18px 10px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 50px;
+    color: white;
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .mm-node {
+    border-radius: 14px;
+    padding: 14px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  .mm-node.expanded { border-color: currentColor; }
+  .mm-node-title {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: white;
+    margin-bottom: 0;
+    transition: margin 0.2s;
+  }
+  .mm-node.expanded .mm-node-title { margin-bottom: 8px; }
+  .mm-subs {
+    display: none;
+    padding-top: 4px;
+  }
+  .mm-node.expanded .mm-subs { display: block; }
+  .mm-sub {
+    font-size: 11.5px;
+    padding: 4px 0;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85);
+  }
+  .mm-sub:first-child { border-top: 1px solid rgba(255,255,255,0.25); }
+
+  .quiz-container {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .quiz-container h2 { text-align: center; font-size: 19px; color: var(--dark); margin-bottom: 14px; }
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .quiz-question {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: white;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    font-family: 'Lora', Georgia, serif;
+  }
+  .quiz-option {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    background: white;
+    cursor: pointer;
+    text-align: left;
+    font-size: 13.5px;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: all 0.15s;
+  }
+  .quiz-option:active { transform: scale(0.98); }
+  .quiz-option.correct { background: #d4edda; border-color: var(--green); color: #155724; }
+  .quiz-option.wrong { background: #f8d7da; border-color: var(--red); color: #721c24; }
+  .quiz-option .letter { font-weight: 700; opacity: 0.4; margin-right: 8px; }
+
+  .quiz-next {
+    display: block;
+    margin: 12px 0 0 auto;
+    padding: 10px 22px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .quiz-result {
+    text-align: center;
+    padding: 20px;
+  }
+  .quiz-result .big-emoji { font-size: 48px; margin-bottom: 8px; }
+  .quiz-result h3 { font-size: 20px; color: var(--dark); margin-bottom: 6px; }
+  .quiz-result p { font-size: 16px; color: #555; }
+  .quiz-restart {
+    margin-top: 16px;
+    padding: 10px 28px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Lora', Georgia, serif;
+  }
+  .hidden { display: none; }
+  .footer {
+    text-align: center;
+    color: #ccc;
+    font-size: 10.5px;
+    margin-top: 24px;
+    padding-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-emoji">🧬</div>
+  <h1>Proteínas & Enzimas</h1>
+  <p>Biologia — 1ª série do Ensino Médio • Capítulo 2</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="resumo" style="background:var(--green)">📝 Resumo</button>
+  <button class="tab-btn" data-tab="mapa">🧠 Mapa</button>
+  <button class="tab-btn" data-tab="quiz">🎯 Quiz</button>
+</div>
+
+<!-- ==================== RESUMO ==================== -->
+<div id="tab-resumo">
+  <p style="color:#888;font-size:12px;text-align:center;margin-bottom:14px;">Toque em cada seção para expandir</p>
+</div>
+
+<!-- ==================== MAPA MENTAL ==================== -->
+<div id="tab-mapa" class="hidden">
+  <div class="mind-map-container">
+    <h2>🧠 Mapa Mental</h2>
+    <p class="hint">Toque nos blocos para ver subtópicos!</p>
+    <div class="mm-grid">
+      <div class="mm-center">🧬 Proteínas & Enzimas</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== QUIZ ==================== -->
+<div id="tab-quiz" class="hidden">
+  <div class="quiz-container">
+    <h2>🎯 Teste seus Conhecimentos</h2>
+    <div id="quiz-area"></div>
+  </div>
+</div>
+
+<p class="footer">Material preparado com 💜 pelo James para estudos de Biologia</p>
+
+<script>
+const SECTIONS = [
+  { id:"aminoacidos", emoji:"🧬", title:"O que são Proteínas?", color:"#2D6A4F", content:[
+    {s:"Definição",t:"Proteínas são polímeros lineares formados por monômeros chamados aminoácidos, unidos por ligações peptídicas. São as macromoléculas mais versáteis dos seres vivos."},
+    {s:"Estrutura do Aminoácido",t:"Cada aminoácido tem: um carbono central (carbono α), um grupo amina (–NH₂), um grupo carboxila (–COOH), um átomo de hidrogênio e uma cadeia lateral (R) — que diferencia os 20 tipos de aminoácidos."},
+    {s:"Naturais vs Essenciais",t:"Aminoácidos naturais: nosso corpo consegue produzir. Aminoácidos essenciais: NÃO produzimos, precisamos obter pela alimentação (carnes, ovos, feijão, lentilha, soja etc.). Dica: dieta variada é fundamental!"},
+    {s:"Ligação Peptídica",t:"A ligação entre aminoácidos ocorre entre o grupo amina de um e o grupo carboxila de outro, liberando uma molécula de água (reação de desidratação). Dois aminoácidos = dipeptídeo. Vários = polipeptídeo."}
+  ]},
+  { id:"estruturas", emoji:"🏗️", title:"Estruturas das Proteínas", color:"#9B2226", content:[
+    {s:"Estrutura Primária",t:"É a sequência linear de aminoácidos na cadeia polipeptídica. A ordem é definida pelo material genético (DNA) e determina a função da proteína. Mutações podem alterá-la!"},
+    {s:"Estrutura Secundária",t:"A cadeia se dobra formando padrões regulares por pontes de hidrogênio entre os grupos N–H e C=O. Dois tipos: alfa-hélice (espiral) e folha beta-pregueada (zigue-zague)."},
+    {s:"Estrutura Terciária",t:"É o arranjo tridimensional (3D) da proteína, mantido por pontes de hidrogênio, ligações dissulfeto (entre átomos de enxofre) e outras interações. Dá a forma funcional."},
+    {s:"Estrutura Quaternária",t:"Resulta da união de dois ou mais polipeptídeos com estrutura terciária. Exemplo clássico: hemoglobina = 4 cadeias polipeptídicas juntas."}
+  ]},
+  { id:"funcoes", emoji:"⚡", title:"Funções das Proteínas", color:"#0077B6", content:[
+    {s:"🏋️ Estrutural",t:"Formam estruturas do corpo: colágeno (pele, ossos, tendões), queratina (unhas, cabelos), actina e miosina (músculos). São o \"esqueleto\" das células."},
+    {s:"🚚 Transporte",t:"Hemoglobina transporta O₂ no sangue. Proteínas carreadoras na membrana celular permitem a passagem de íons e moléculas para dentro e fora das células."},
+    {s:"🛡️ Defesa",t:"Anticorpos (imunoglobulinas) reconhecem e se ligam a antígenos (invasores), marcando-os para destruição. Alta especificidade!"},
+    {s:"🎛️ Regulação",t:"Hormônios proteicos regulam o metabolismo. Exemplos: insulina e glucagon (produzidos no pâncreas) controlam a glicemia (nível de glicose no sangue)."},
+    {s:"🔋 Reserva Energética",t:"Proteínas podem ser usadas como energia, MAS só em último caso — quando carboidratos e lipídios estão em falta."},
+    {s:"⚗️ Catálise (Enzimas!)",t:"Enzimas são proteínas que aceleram reações químicas diminuindo a energia de ativação. São catalisadores biológicos!"}
+  ]},
+  { id:"desnaturacao", emoji:"🍳", title:"Desnaturação", color:"#E76F51", content:[
+    {s:"O que é?",t:"É a perda da forma tridimensional (estrutura) da proteína, fazendo ela perder sua função. Na maioria das vezes, é IRREVERSÍVEL."},
+    {s:"Causas",t:"Aumento de temperatura, variações bruscas de pH, e alterações nas concentrações de substâncias polares e apolares."},
+    {s:"Exemplo do dia a dia 🥚",t:"Ovo cru → ovo cozido! A albumina (proteína da clara) desnatura com o calor: de translúcida e mole vira branca e dura. Não volta ao estado original!"}
+  ]},
+  { id:"enzimas", emoji:"🔬", title:"Enzimas", color:"#7B2CBF", content:[
+    {s:"O que são?",t:"Enzimas são proteínas catalisadoras — aceleram reações químicas sem serem consumidas no processo. Podem ser reutilizadas! Duas características principais: grande poder catalítico e alta especificidade."},
+    {s:"Energia de Ativação",t:"Enzimas funcionam como \"túneis\" numa montanha: encurtam o caminho da reação, diminuindo a energia de ativação necessária. A reação acontece mais rápido!"},
+    {s:"Sítio Ativo e Complexo Enzima-Substrato",t:"O substrato (reagente) se liga ao sítio ativo da enzima, formando o complexo enzima-substrato. O modelo atual é o de encaixe induzido: a enzima muda sua forma ao se ligar ao substrato."},
+    {s:"Nomenclatura",t:"Enzimas geralmente recebem o nome do substrato + sufixo \"-ase\". Ex: amilase (age sobre o amido), lipase (age sobre lipídios), protease (age sobre proteínas)."},
+    {s:"Simples vs Conjugadas",t:"Simples: só proteína. Conjugadas: precisam de cofatores — podem ser inorgânicos (íons metálicos) ou orgânicos (coenzimas, derivadas de vitaminas)."}
+  ]},
+  { id:"atividade", emoji:"📊", title:"Atividade Enzimática", color:"#D4A373", content:[
+    {s:"Concentração de Substrato",t:"Mais substrato = mais velocidade... até um ponto! Quando todos os sítios ativos estão ocupados (saturação), a velocidade não aumenta mais."},
+    {s:"Temperatura 🌡️",t:"Cada enzima tem uma temperatura ótima (no ser humano ≈ 36,5°C). Abaixo: reação lenta. Acima: desnaturação! A curva tem formato de sino."},
+    {s:"pH ⚗️",t:"Cada enzima tem um pH ótimo. Variações bruscas de pH podem desnaturar a enzima. Ex: pepsina funciona melhor em pH ácido (estômago)."},
+    {s:"Inibidores Enzimáticos",t:"Competitivos: se ligam ao sítio ativo, competindo com o substrato. Não competitivos: se ligam em outra região (sítio alostérico), mudando a forma da enzima — é a inibição alostérica."},
+    {s:"Retroinibição (Feedback) 🔄",t:"O produto final de uma cadeia metabólica inibe a enzima do início da cadeia. É um mecanismo de autorregulação: \"já fez o suficiente, pode parar!\""}
+  ]}
+];
+
+const MM_NODES = [
+  { label:"🧬 Aminoácidos", color:"#2D6A4F", subs:["20 tipos","Naturais / Essenciais","Carbono α + R","Ligação peptídica"] },
+  { label:"🏗️ Estruturas", color:"#9B2226", subs:["Primária (sequência)","Secundária (α-hélice / β)","Terciária (3D)","Quaternária (2+ cadeias)"] },
+  { label:"⚡ Funções", color:"#0077B6", subs:["Estrutural","Transporte","Defesa","Regulação","Catálise","Energia"] },
+  { label:"🍳 Desnaturação", color:"#E76F51", subs:["Temperatura ↑","pH extremo","Irreversível","Ex: ovo cozido"] },
+  { label:"🔬 Enzimas", color:"#7B2CBF", subs:["↓ Energia de ativação","Sítio ativo","Encaixe induzido","Sufixo: -ase"] },
+  { label:"📊 Ativ. Enzimática", color:"#D4A373", subs:["Temp. ótima","pH ótimo","Inibidores","Retroinibição"] },
+];
+
+const QUIZ = [
+  {q:"Qual é o nome da ligação que une dois aminoácidos?",o:["Ligação iônica","Ligação peptídica","Ponte de hidrogênio","Ligação dissulfeto"],c:1},
+  {q:"A hemoglobina é um exemplo de qual nível estrutural?",o:["Primária","Secundária","Terciária","Quaternária"],c:3},
+  {q:"O que acontece quando uma enzima sofre desnaturação?",o:["Fica mais rápida","Perde sua forma e função","Ganha novos substratos","Nada muda"],c:1},
+  {q:"Inibidores competitivos agem em qual região da enzima?",o:["Sítio alostérico","Cadeia lateral","Sítio ativo","Cofator"],c:2},
+  {q:"A insulina é um exemplo de proteína com função de:",o:["Defesa","Transporte","Regulação","Estrutural"],c:2},
+  {q:"Qual a temperatura ótima para enzimas humanas?",o:["25°C","36,5°C","50°C","100°C"],c:1},
+  {q:"O que é retroinibição?",o:["Enzima que só funciona uma vez","Produto final inibe a primeira enzima da via","Substrato que destrói a enzima","Enzima que funciona ao contrário"],c:1},
+  {q:"Aminoácidos essenciais são aqueles que:",o:["O corpo produz sozinho","Só existem em animais","Precisamos obter pela alimentação","Não formam proteínas"],c:2},
+];
+
+// ========== BUILD RESUMO ==========
+const resumoEl = document.getElementById('tab-resumo');
+let openId = 'aminoacidos';
+
+function buildResumo() {
+  const existing = resumoEl.querySelectorAll('.section');
+  existing.forEach(e => e.remove());
+  SECTIONS.forEach(sec => {
+    const div = document.createElement('div');
+    div.className = 'section';
+    const isOpen = sec.id === openId;
+    div.innerHTML = `
+      <button class="section-header" data-id="${sec.id}" style="color:${isOpen ? 'white' : sec.color};background:${isOpen ? `linear-gradient(135deg,${sec.color},${sec.color}dd)` : 'white'}">
+        <span class="emoji">${sec.emoji}</span>
+        <span class="label">${sec.title}</span>
+        <span class="arrow">${isOpen ? '▲' : '▼'}</span>
+      </button>
+      ${isOpen ? `<div class="section-body">${sec.content.map(c => `
+        <div class="content-card" style="border-left-color:${sec.color}22;background:${sec.color}08">
+          <h4 style="color:${sec.color}">${c.s}</h4>
+          <p>${c.t}</p>
+        </div>`).join('')}</div>` : ''}
+    `;
+    resumoEl.appendChild(div);
+  });
+  resumoEl.querySelectorAll('.section-header').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openId = openId === btn.dataset.id ? null : btn.dataset.id;
+      buildResumo();
+    });
+  });
+}
+buildResumo();
+
+// ========== BUILD MAPA MENTAL ==========
+const mmGrid = document.querySelector('.mm-grid');
+let expandedMM = null;
+
+function buildMM() {
+  mmGrid.querySelectorAll('.mm-node').forEach(e => e.remove());
+  MM_NODES.forEach((n, i) => {
+    const div = document.createElement('div');
+    div.className = `mm-node${expandedMM === i ? ' expanded' : ''}`;
+    div.style.background = n.color;
+    div.innerHTML = `
+      <div class="mm-node-title">${n.label}</div>
+      <div class="mm-subs">${n.subs.map(s => `<div class="mm-sub">${s}</div>`).join('')}</div>
+    `;
+    div.addEventListener('click', () => {
+      expandedMM = expandedMM === i ? null : i;
+      buildMM();
+    });
+    mmGrid.appendChild(div);
+  });
+}
+buildMM();
+
+// ========== QUIZ ==========
+let qi = 0, qScore = 0, qAnswered = false;
+const quizArea = document.getElementById('quiz-area');
+
+function renderQ() {
+  const q = QUIZ[qi];
+  const letters = ['A','B','C','D'];
+  quizArea.innerHTML = `
+    <div class="quiz-meta">
+      <span style="color:#888">Questão ${qi+1} de ${QUIZ.length}</span>
+      <span style="color:var(--green);font-weight:700">✓ ${qScore} acertos</span>
+    </div>
+    <div class="quiz-question">${q.q}</div>
+    <div id="q-opts">${q.o.map((o,i) => `
+      <button class="quiz-option" data-i="${i}">
+        <span class="letter">${letters[i]}</span>${o}
+      </button>`).join('')}</div>
+    <div id="q-next"></div>
+  `;
+  qAnswered = false;
+  document.querySelectorAll('#q-opts .quiz-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (qAnswered) return;
+      qAnswered = true;
+      const idx = parseInt(btn.dataset.i);
+      if (idx === q.c) qScore++;
+      document.querySelectorAll('#q-opts .quiz-option').forEach((b, j) => {
+        if (j === q.c) b.classList.add('correct');
+        else if (j === idx && j !== q.c) b.classList.add('wrong');
+      });
+      const nextDiv = document.getElementById('q-next');
+      const isLast = qi + 1 >= QUIZ.length;
+      const nbtn = document.createElement('button');
+      nbtn.className = 'quiz-next';
+      nbtn.textContent = isLast ? 'Ver resultado' : 'Próxima →';
+      nbtn.addEventListener('click', () => {
+        if (isLast) showResult();
+        else { qi++; renderQ(); }
+      });
+      nextDiv.appendChild(nbtn);
+    });
+  });
+}
+
+function showResult() {
+  const pct = Math.round((qScore / QUIZ.length) * 100);
+  const emoji = pct >= 80 ? '🏆' : pct >= 50 ? '⭐' : '📖';
+  const msg = pct >= 80 ? 'Arrasou! 🎉' : pct >= 50 ? 'Quase lá! 💪' : 'Vamos revisar! 📚';
+  quizArea.innerHTML = `
+    <div class="quiz-result">
+      <div class="big-emoji">${emoji}</div>
+      <h3>${msg}</h3>
+      <p>Você acertou <strong>${qScore}</strong> de <strong>${QUIZ.length}</strong> (${pct}%)</p>
+      <button class="quiz-restart" id="restart-btn">Tentar novamente</button>
+    </div>
+  `;
+  document.getElementById('restart-btn').addEventListener('click', () => {
+    qi = 0; qScore = 0; renderQ();
+  });
+}
+renderQ();
+
+// ========== TABS ==========
+const tabColors = { resumo:'var(--green)', mapa:'var(--purple)', quiz:'var(--blue)' };
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.style.background = 'transparent';
+    });
+    btn.classList.add('active');
+    btn.style.background = tabColors[btn.dataset.tab];
+    document.getElementById('tab-resumo').classList.toggle('hidden', btn.dataset.tab !== 'resumo');
+    document.getElementById('tab-mapa').classList.toggle('hidden', btn.dataset.tab !== 'mapa');
+    document.getElementById('tab-quiz').classList.toggle('hidden', btn.dataset.tab !== 'quiz');
+  });
+});
+</script>
+</body>
+</html>
